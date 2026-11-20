@@ -53,11 +53,12 @@ public class TicketSale
     /// </summary>
     /// <param name="id">Ідентифікатор продажу.</param>
     /// <param name="customerName">Ім'я покупця.</param>
-    public TicketSale(string id, string customerName)
+    /// <param name="createdAt">Момент створення продажу.</param>
+    public TicketSale(string id, string customerName, DateTimeOffset createdAt)
     {
         Id = id;
         CustomerName = customerName;
-        CreatedAt = DateTime.Now;
+        CreatedAt = createdAt;
     }
 
     /// <summary>Ідентифікатор продажу.</summary>
@@ -69,22 +70,24 @@ public class TicketSale
     /// <summary>Поточний стан продажу: одна з констант StatusNew … StatusCancelled.</summary>
     public int Status { get; private set; }
 
-    /// <summary>Дата й час створення продажу.</summary>
-    public DateTime CreatedAt { get; private set; }
+    /// <summary>Момент створення продажу.</summary>
+    public DateTimeOffset CreatedAt { get; private set; }
 
     /// <summary>
     /// Шукає продаж за ідентифікатором у переданому списку.
     /// </summary>
-    /// <param name="sales">Список продажів, у якому виконується пошук.</param>
+    /// <param name="sales">Продажі, серед яких виконується пошук.</param>
     /// <param name="saleId">Ідентифікатор шуканого продажу.</param>
     /// <returns>Знайдений продаж або null, якщо продажу з таким ідентифікатором немає.</returns>
-    public static TicketSale? FindById(List<TicketSale> sales, string saleId)
+    /// <exception cref="ArgumentNullException">Список продажів не передано.</exception>
+    public static TicketSale? FindById(IReadOnlyList<TicketSale> sales, string saleId)
     {
-        for (int i = 0; i < sales.Count; i++)
+        ArgumentNullException.ThrowIfNull(sales);
+        foreach (TicketSale sale in sales)
         {
-            if (sales[i].Id == saleId)
+            if (sale.Id == saleId)
             {
-                return sales[i];
+                return sale;
             }
         }
 

@@ -90,7 +90,7 @@ static FileAuditLog? OpenAudit(string path, ILogger log)
 {
     try
     {
-        return new FileAuditLog(path);
+        return new FileAuditLog(path, TimeProvider.System);
     }
     catch (IOException ex)
     {
@@ -122,7 +122,7 @@ static void SaveReport(TicketOrderService service, string path, TicketOrder orde
 // демонстрації лабораторних робіт № 2–4
 static void RunDemos(ILoggerFactory loggerFactory)
 {
-    var sale = new TicketSale("A-1001", "Іваненко");
+    var sale = new TicketSale("A-1001", "Іваненко", DateTimeOffset.Now);
     sale.AddLine("STANDARD", 3, 250m);
     sale.AddLine("BALCONY", 12, 90m);
 
