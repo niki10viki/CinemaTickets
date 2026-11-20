@@ -1,3 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <!-- успадкований модуль ЛР6 зберігається як є: аналізатори й документацію для нього
+       вимкнено на рівні проєкту; увімкнення — пункт технічного боргу TD-05 -->
+  <PropertyGroup>
+    <RunAnalyzers>false</RunAnalyzers>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
 </Project>

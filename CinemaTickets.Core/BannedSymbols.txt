@@ -1,0 +1,5 @@
+P:System.DateTime.Now;D-18: поточний час отримуйте через TimeProvider або передавайте параметром
+P:System.DateTime.UtcNow;D-18: поточний час отримуйте через TimeProvider або передавайте параметром
+P:System.DateTime.Today;D-18: поточну дату отримуйте через TimeProvider або передавайте параметром
+P:System.DateTimeOffset.Now;D-18: поточний час отримуйте через TimeProvider або передавайте параметром
+P:System.DateTimeOffset.UtcNow;D-18: поточний час отримуйте через TimeProvider або передавайте параметром

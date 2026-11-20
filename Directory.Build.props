@@ -1,14 +1,23 @@
 <Project>
-  <!-- спільні властивості всіх проєктів рішення; .csproj містять лише власне -->
+  <!-- Машинна частина стандарту (CODING_STANDARD.md, розділ 6): спільні властивості
+       всіх проєктів рішення; .csproj містять лише власне (A-02) -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
-    <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- D-10 компілятор відстежує посилання, які можуть бути null -->
+    <Nullable>enable</Nullable>
+    <!-- A-03 версію мови зафіксовано, щоб збірка не залежала від встановленого SDK -->
     <LangVersion>12.0</LangVersion>
+    <!-- A-04 попередження — це помилка: правило, яке можна ігнорувати, ігноруватимуть -->
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- A-05 аналізатори якості .NET: найновіший рівень правил, режим Recommended -->
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
-    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <AnalysisMode>Recommended</AnalysisMode>
+    <!-- A-06 правила стилю з .editorconfig перевіряються під час збірки, а не лише в редакторі -->
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- C-07 файл XML-документації: без нього не працюють CS1591 і IDE0005 -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <VersionPrefix>0.8.0</VersionPrefix>
     <Authors>Косенко Нікіта</Authors>
     <Product>CinemaTickets</Product>
