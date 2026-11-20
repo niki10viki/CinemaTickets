@@ -27,6 +27,10 @@ jobs:
       - name: Перевірка форматування
         run: dotnet format --verify-no-changes --no-restore
 
+      # довжина рядка, розмір файлу й заборона #pragma — правила, яких немає в аналізаторах
+      - name: Межі стандарту кодування
+        run: bash build/check-limits.sh
+
       - name: Складання Release з аналізаторами
         run: dotnet build -c Release --no-restore
 
