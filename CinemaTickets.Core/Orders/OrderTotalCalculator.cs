@@ -24,7 +24,7 @@ public static class OrderTotalCalculator
         total += ServiceFeeOf(total, request.ServiceFee);
         total = request.Status == TicketStatus.Cancelled
             ? 0m
-            : Math.Round(Math.Max(total, 0m), 2);
+            : Math.Round(Math.Max(total, 0m), 2, MidpointRounding.AwayFromZero);
         return new TotalResult(total, NextStatusOf(request.Status, total));
     }
 

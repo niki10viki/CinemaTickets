@@ -1,3 +1,4 @@
+using System.Globalization;
 using CinemaTickets.App.Input;
 using CinemaTickets.Core.Domain;
 using CinemaTickets.Core.Errors;
@@ -49,7 +50,9 @@ internal sealed class OrderConsole
             return;
         }
 
-        _output.WriteLine($"До сплати: {_service.TotalOf(order):0.00} грн. Введіть суму оплати.");
+        _output.WriteLine(string.Create(
+            CultureInfo.CurrentCulture,
+            $"До сплати: {_service.TotalOf(order):0.00} грн. Введіть суму оплати."));
         ReadPayment(order);
     }
 

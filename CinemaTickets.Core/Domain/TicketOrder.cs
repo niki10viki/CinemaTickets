@@ -55,12 +55,25 @@ public sealed class TicketOrder
     {
         ArgumentNullException.ThrowIfNull(line);
         EnsureStatus(TicketStatus.New, "Квитки додають лише до нового замовлення.");
-        if (_lines.Exists(l => IsSameSeat(l, line)))
+        if (HasSeat(line))
         {
             throw new InvalidOperationException("Це місце вже є в замовленні.");
         }
 
         _lines.Add(line);
+    }
+
+    /// <summary>
+    /// Перевіряє, чи є в замовленні квиток на те саме місце того самого сеансу.
+    /// Не змінює стан замовлення.
+    /// </summary>
+    /// <param name="line">Квиток, місце якого перевіряють.</param>
+    /// <returns>true, якщо місце вже є в цьому замовленні.</returns>
+    /// <exception cref="ArgumentNullException">Квиток не передано.</exception>
+    public bool HasSeat(TicketLine line)
+    {
+        ArgumentNullException.ThrowIfNull(line);
+        return _lines.Exists(l => IsSameSeat(l, line));
     }
 
     /// <summary>
@@ -119,6 +132,7 @@ public sealed class TicketOrder
         Status = TicketStatus.Refunded;
     }
 
+    // місце однозначно визначає трійка «сеанс, ряд, місце» (правило X-02 стандарту)
     private static bool IsSameSeat(TicketLine left, TicketLine right) =>
         left.ScreeningId == right.ScreeningId && left.Row == right.Row && left.Seat == right.Seat;
 

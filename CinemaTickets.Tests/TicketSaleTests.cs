@@ -4,6 +4,8 @@ namespace CinemaTickets.Tests;
 
 public class TicketSaleTests
 {
+    private static readonly DateTimeOffset _createdAt = new(2026, 3, 10, 19, 0, 0, TimeSpan.Zero);
+
     // знижки взаємовиключні, після них — оптова знижка за кількістю рядків і ПДВ 20 %
     [Theory]
     [InlineData(1, 1000, true, 1200)]
@@ -66,7 +68,7 @@ public class TicketSaleTests
     public void IsValid_RequiredFields_MatchesTable(
         string id, string customer, int lineCount, bool expected)
     {
-        var sale = new TicketSale(id, customer);
+        var sale = new TicketSale(id, customer, _createdAt);
         for (int i = 0; i < lineCount; i++)
         {
             sale.AddLine("STANDARD", 1, 100m);
@@ -102,7 +104,7 @@ public class TicketSaleTests
 
     private static TicketSale SaleWith(int lineCount, decimal unitPrice)
     {
-        var sale = new TicketSale("A-1", "Іваненко");
+        var sale = new TicketSale("A-1", "Іваненко", _createdAt);
         for (int i = 0; i < lineCount; i++)
         {
             sale.AddLine("STANDARD", 1, unitPrice);

@@ -16,28 +16,10 @@ internal sealed class FakeTicketOrderRepository : ITicketOrderRepository
         AddCalls++;
     }
 
-    public TicketOrder? GetById(int id) =>
+    public TicketOrder? FindById(int id) =>
         _items.TryGetValue(id, out TicketOrder? found)
             ? found
             : null;
 
     public IReadOnlyList<TicketOrder> GetAll() => _items.Values.ToList();
-}
-
-// стаб: стану немає, на будь-який квиток — наперед задана ціна
-internal sealed class StubPricingPolicy : IPricingPolicy
-{
-    private readonly decimal _price;
-
-    public StubPricingPolicy(decimal price) => _price = price;
-
-    public decimal PriceOf(TicketLine line) => _price;
-}
-
-// шпигун: запам'ятовує сповіщення, щоб тест перевірив сам факт виклику
-internal sealed class SpyNotifier : INotifier
-{
-    public List<int> NotifiedViewers { get; } = new();
-
-    public void Notify(int viewerId, string message) => NotifiedViewers.Add(viewerId);
 }

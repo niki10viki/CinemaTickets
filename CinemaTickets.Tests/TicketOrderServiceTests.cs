@@ -31,7 +31,7 @@ public class TicketOrderServiceTests
 
         service.Place(order);
 
-        Assert.Same(order, repository.GetById(1));
+        Assert.Same(order, repository.FindById(1));
         Assert.Equal(1, repository.AddCalls);
         Assert.Equal(100, Assert.Single(notifier.NotifiedViewers));
     }
@@ -197,6 +197,9 @@ public class TicketOrderServiceTests
         FakeTicketOrderRepository repository,
         StubPricingPolicy pricing,
         SpyNotifier? notifier = null) =>
-        new(repository, pricing, notifier ?? new SpyNotifier(),
+        new(
+            repository,
+            pricing,
+            notifier ?? new SpyNotifier(),
             NullLogger<TicketOrderService>.Instance);
 }

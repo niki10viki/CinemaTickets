@@ -25,6 +25,9 @@ public sealed class TicketPricing
     /// <summary>Частка базової ціни, дорожче за яку дитячий квиток не продається.</summary>
     public const decimal ChildMaxShare = 0.50m;
 
+    /// <summary>Остання година доби, з якої може початися сеанс.</summary>
+    private const int LastHourOfDay = 23;
+
     /// <summary>
     /// Рахує ціну квитка.
     /// </summary>
@@ -39,7 +42,7 @@ public sealed class TicketPricing
     [SuppressMessage(
         "Performance",
         "CA1822:Mark members as static",
-        Justification = "Правило ціни передається як об'єкт, щоб його можна було підмінити.")]
+        Justification = "Правило ціни — об'єкт для впровадження в сервіс, як і IPricingPolicy.")]
     public decimal PriceFor(decimal basePrice, int row, int startHour, bool isChild)
     {
         EnsureInputIsValid(basePrice, row, startHour);
@@ -49,7 +52,7 @@ public sealed class TicketPricing
             price = Math.Min(price * (1m - ChildRate), basePrice * ChildMaxShare);
         }
 
-        return decimal.Round(price, 2);
+        return decimal.Round(price, 2, MidpointRounding.AwayFromZero);
     }
 
     private static void EnsureInputIsValid(decimal basePrice, int row, int startHour)
@@ -62,7 +65,7 @@ public sealed class TicketPricing
 
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(row);
         ArgumentOutOfRangeException.ThrowIfNegative(startHour);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(startHour, 23);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(startHour, LastHourOfDay);
     }
 
     // націнки за ряд і за вечірній сеанс додаються одна до одної

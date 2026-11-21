@@ -23,7 +23,7 @@ public sealed class InMemoryTicketOrderRepository : ITicketOrderRepository
     }
 
     /// <inheritdoc/>
-    public TicketOrder? GetById(int id) => _orders.GetValueOrDefault(id);
+    public TicketOrder? FindById(int id) => _orders.GetValueOrDefault(id);
 
     /// <inheritdoc/>
     /// <remarks>Повертає копію, щоб клієнт не змінив вміст сховища.</remarks>

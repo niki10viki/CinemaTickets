@@ -60,7 +60,7 @@ public class ResourceTests
     public void FileAuditLog_WriteAfterDispose_Throws()
     {
         string path = Path.Combine(Path.GetTempPath(), $"audit-{Guid.NewGuid():N}.log");
-        var audit = new FileAuditLog(path);
+        var audit = new FileAuditLog(path, TimeProvider.System);
         audit.Dispose();
         audit.Dispose();
 
@@ -76,7 +76,7 @@ public class ResourceTests
 
     private static void WriteThenFail(string path)
     {
-        using var audit = new FileAuditLog(path);
+        using var audit = new FileAuditLog(path, TimeProvider.System);
         audit.Write("order.paid", 7);
         throw new InvalidOperationException("Збій посеред операції");
     }
