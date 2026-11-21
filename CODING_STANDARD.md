@@ -920,22 +920,22 @@ public static string PrintedAt() => DateTime.Now.ToString();
 `dotnet build` зупинився з десятьма помилками (шляхи скорочено):
 
 ```
-TicketPricing.cs(28,27): error CS1591: Missing XML comment for publicly visible type or member 'TicketPricing.RoundPrice(decimal)'
-TicketPricing.cs(28,27): error SA1600: Elements should be documented
-TicketPricing.cs(31,9): error IDE0011: Add braces to 'if' statement.
-TicketPricing.cs(31,25): error SA1503: Braces should not be omitted
-TicketPricing.cs(35,24): error IDE1006: Naming rule violation: Missing prefix: '_'
-TicketPricing.cs(35,24): error SA1201: A field should not follow a method
-TicketPricing.cs(37,26): error CS1591: Missing XML comment for publicly visible type or member 'TicketPricing.PrintedAt()'
-TicketPricing.cs(37,26): error SA1600: Elements should be documented
-TicketPricing.cs(37,41): error CA1305: The behavior of 'DateTime.ToString()' could vary based on the current user's locale settings.
-TicketPricing.cs(37,41): error RS0030: The symbol 'DateTime.Now' is banned in this project: D-19: поточний час отримуйте через TimeProvider або передавайте параметром
+TicketPricing.cs(31,27): error CS1591: Missing XML comment for publicly visible type or member 'TicketPricing.RoundPrice(decimal)'
+TicketPricing.cs(31,27): error SA1600: Elements should be documented
+TicketPricing.cs(34,9): error IDE0011: Add braces to 'if' statement.
+TicketPricing.cs(34,25): error SA1503: Braces should not be omitted
+TicketPricing.cs(38,24): error IDE1006: Naming rule violation: Missing prefix: '_'
+TicketPricing.cs(38,24): error SA1201: A field should not follow a method
+TicketPricing.cs(40,26): error CS1591: Missing XML comment for publicly visible type or member 'TicketPricing.PrintedAt()'
+TicketPricing.cs(40,26): error SA1600: Elements should be documented
+TicketPricing.cs(40,41): error CA1305: The behavior of 'DateTime.ToString()' could vary based on the current user's locale settings.
+TicketPricing.cs(40,41): error RS0030: The symbol 'DateTime.Now' is banned in this project: D-19: поточний час отримуйте через TimeProvider або передавайте параметром
 ```
 
 Аналізатори не бачать лише округлення без `MidpointRounding` — його зупинив `build/check-limits.sh`:
 
 ```
-CinemaTickets.Core/Pricing/TicketPricing.cs:32:        return Math.Round(price, 2);
+CinemaTickets.Core/Pricing/TicketPricing.cs:35:        return Math.Round(price, 2);
 D-15 округлення без MidpointRounding.AwayFromZero
 ```
 
