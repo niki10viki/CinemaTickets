@@ -15,6 +15,6 @@ public sealed class StudentPricingPolicy : IPricingPolicy
     public decimal PriceOf(TicketLine line)
     {
         ArgumentNullException.ThrowIfNull(line);
-        return Math.Round(line.Amount * (1m - StudentRate), 2);
+        return Math.Round(line.Amount * (1m - StudentRate), 2, MidpointRounding.AwayFromZero);
     }
 }

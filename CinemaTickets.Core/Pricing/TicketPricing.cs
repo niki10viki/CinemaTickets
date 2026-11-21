@@ -49,7 +49,7 @@ public sealed class TicketPricing
             price = Math.Min(price * (1m - ChildRate), basePrice * ChildMaxShare);
         }
 
-        return decimal.Round(price, 2);
+        return decimal.Round(price, 2, MidpointRounding.AwayFromZero);
     }
 
     private static void EnsureInputIsValid(decimal basePrice, int row, int startHour)
