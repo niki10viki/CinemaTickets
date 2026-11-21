@@ -76,6 +76,7 @@ dotnet run --project CinemaTickets.App -- order [шлях-до-звіту]
 
 ```bash
 dotnet format --verify-no-changes
+bash build/check-limits.sh
 dotnet build -c Release
 dotnet test -c Release -p:CollectCoverage=true -p:Threshold=60 -p:ThresholdStat=total
 ```
@@ -86,4 +87,7 @@ dotnet test -c Release -p:CollectCoverage=true -p:Threshold=60 -p:ThresholdStat=
 
 - [docs/errors.md](docs/errors.md) — класифікація помилок і стратегії обробки.
 - [docs/model.md](docs/model.md) — модель предметної області.
-- [CODING_STANDARD.md](CODING_STANDARD.md) — стандарт кодування проєкту.
+- [CODING_STANDARD.md](CODING_STANDARD.md) — стандарт кодування проєкту (версія 1.0.0, 108 правил).
+- [docs/standard/review-checklist.md](docs/standard/review-checklist.md) — чекліст огляду коду.
+- [docs/standard/decision-log.md](docs/standard/decision-log.md) — журнал рішень стандарту.
+- [docs/tech-debt.md](docs/tech-debt.md) — реєстр технічного боргу.
