@@ -31,8 +31,8 @@ public class TicketSale
     /// <summary>Межа кількості рядків у продажу (не включно).</summary>
     private const int MaxLineCount = 100;
 
-    /// <summary>Найкоротше допустиме ім'я покупця.</summary>
-    private const int MinCustomerNameLength = 3;
+    /// <summary>Найкоротше допустиме ім'я глядача.</summary>
+    private const int MinViewerNameLength = 3;
 
     /// <summary>Стан «новий»: продаж створено, але не оплачено.</summary>
     private const int StatusNew = 0;
@@ -49,23 +49,23 @@ public class TicketSale
     private readonly List<SaleLine> _lines = new();
 
     /// <summary>
-    /// Створює новий продаж квитків для покупця.
+    /// Створює новий продаж квитків для глядача.
     /// </summary>
     /// <param name="id">Ідентифікатор продажу.</param>
-    /// <param name="customerName">Ім'я покупця.</param>
+    /// <param name="viewerName">Ім'я глядача.</param>
     /// <param name="createdAt">Момент створення продажу.</param>
-    public TicketSale(string id, string customerName, DateTimeOffset createdAt)
+    public TicketSale(string id, string viewerName, DateTimeOffset createdAt)
     {
         Id = id;
-        CustomerName = customerName;
+        ViewerName = viewerName;
         CreatedAt = createdAt;
     }
 
     /// <summary>Ідентифікатор продажу.</summary>
     public string Id { get; private set; }
 
-    /// <summary>Ім'я покупця квитків.</summary>
-    public string CustomerName { get; private set; }
+    /// <summary>Ім'я глядача, що купує квитки.</summary>
+    public string ViewerName { get; private set; }
 
     /// <summary>Поточний стан продажу: одна з констант StatusNew … StatusCancelled.</summary>
     public int Status { get; private set; }
@@ -108,11 +108,11 @@ public class TicketSale
     /// <summary>
     /// Обчислює суму до сплати за квитки з урахуванням знижок і податку на додану вартість.
     /// </summary>
-    /// <param name="isRegularCustomer">Ознака постійного покупця.</param>
+    /// <param name="isRegularViewer">Ознака постійного глядача.</param>
     /// <returns>Сума до сплати, заокруглена до двох знаків.</returns>
-    public decimal CalculateTotal(bool isRegularCustomer)
+    public decimal CalculateTotal(bool isRegularViewer)
     {
-        decimal total = 0;
+        decimal total = 0m;
         int lineCount = 0;
         foreach (SaleLine line in _lines)
         {
@@ -121,7 +121,7 @@ public class TicketSale
         }
 
         // знижки взаємовиключні: діє лише перша з підходящих
-        if (isRegularCustomer && total > RegularDiscountThreshold)
+        if (isRegularViewer && total > RegularDiscountThreshold)
         {
             total *= 1m - RegularDiscountRate;
         }
@@ -135,9 +135,9 @@ public class TicketSale
             total -= BulkDiscountAmount;
         }
 
-        if (total < 0)
+        if (total < 0m)
         {
-            total = 0;
+            total = 0m;
         }
 
         // ПДВ нараховується на суму вже після всіх знижок
@@ -191,18 +191,19 @@ public class TicketSale
             report = report + "Категорія: " + line.SeatCategory
                 + "; кількість: " + line.Quantity.ToString(CultureInfo.CurrentCulture)
                 + "; ціна: " + line.UnitPrice.ToString(CultureInfo.CurrentCulture)
-                + "; сума: " + (line.Quantity * line.UnitPrice)
+                + "; сума: " + (line.Quantity * line.UnitPrice).ToString(CultureInfo.CurrentCulture)
                 + "\n";
         }
 
-        report = report + "Разом: " + CalculateTotal(false) + "\n";
+        report = report + "Разом: "
+            + CalculateTotal(false).ToString(CultureInfo.CurrentCulture) + "\n";
         return report;
     }
 
     private bool HasRequiredFields() =>
         !string.IsNullOrEmpty(Id)
-        && CustomerName != null
-        && CustomerName.Length >= MinCustomerNameLength;
+        && ViewerName != null
+        && ViewerName.Length >= MinViewerNameLength;
 
     private bool HasAllowedLineCount() => _lines.Count > 0 && _lines.Count < MaxLineCount;
 
