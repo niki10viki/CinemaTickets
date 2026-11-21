@@ -197,6 +197,9 @@ public class TicketOrderServiceTests
         FakeTicketOrderRepository repository,
         StubPricingPolicy pricing,
         SpyNotifier? notifier = null) =>
-        new(repository, pricing, notifier ?? new SpyNotifier(),
+        new(
+            repository,
+            pricing,
+            notifier ?? new SpyNotifier(),
             NullLogger<TicketOrderService>.Instance);
 }

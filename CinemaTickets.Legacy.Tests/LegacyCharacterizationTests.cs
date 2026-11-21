@@ -12,36 +12,15 @@ public class LegacyCharacterizationTests
             CultureInfo.InvariantCulture;
     }
 
-    private static List<TicketItem> TwoLines() => new()
-    {
-        new TicketItem { Seat = "A-1", Qty = 2, Price = 150m },
-        new TicketItem { Seat = "B-2", Qty = 1, Price = 400m }
-    };
-
-    private static BookingRequest Request(
-        List<TicketItem>? items, DocState state, string mail,
-        ViewerKind kind, int done) =>
-        new(1001,
-            new Viewer
-            {
-                Id = 7,
-                Name = "Іван",
-                Email = mail,
-                Kind = kind,
-                DoneCount = done
-            },
-            items, state, "UAH", false);
-
-    private static Viewer ViewerOf(ViewerKind kind, int done) =>
-        new() { Kind = kind, DoneCount = done };
-
     [Theory]
     [InlineData(null, DocState.New, "a@b.c", "ERR: null")]
     [InlineData("empty", DocState.New, "a@b.c", "ERR: empty")]
     [InlineData("two", DocState.Draft, "a@b.c", "ERR: state")]
     [InlineData("two", DocState.New, "no-mail", "ERR: mail")]
     public void Handle_BadInput_ReturnsErrorCode(
-        string? kindOfItems, DocState state, string mail,
+        string? kindOfItems,
+        DocState state,
+        string mail,
         string expected)
     {
         var items = kindOfItems switch
@@ -52,8 +31,7 @@ public class LegacyCharacterizationTests
         };
         var sut = new BookingProcessor();
 
-        var actual = sut.Handle(Request(items, state, mail,
-            ViewerKind.Regular, 0));
+        var actual = sut.Handle(Request(items, state, mail, ViewerKind.Regular, 0));
 
         Assert.Equal(expected, actual);
     }
@@ -63,8 +41,7 @@ public class LegacyCharacterizationTests
     {
         var sut = new BookingProcessor();
 
-        var report = sut.Handle(Request(TwoLines(), DocState.New,
-            "a@b.c", ViewerKind.Vip, 3));
+        var report = sut.Handle(Request(TwoLines(), DocState.New, "a@b.c", ViewerKind.Vip, 3));
 
         var expected =
             "Документ #1001\n" +
@@ -82,8 +59,7 @@ public class LegacyCharacterizationTests
     [InlineData(ViewerKind.Vip, 0, 655)]
     [InlineData(ViewerKind.Staff, 0, 550)]
     [InlineData(ViewerKind.Regular, 11, 725)]
-    public void Preview_ByKind_ReturnsTotal(ViewerKind kind,
-        int done, decimal expected)
+    public void Preview_ByKind_ReturnsTotal(ViewerKind kind, int done, decimal expected)
     {
         var sut = new BookingProcessor();
 
@@ -123,7 +99,7 @@ public class LegacyCharacterizationTests
     [Fact]
     public void DescribeClient_Vip_BuildsCaption()
     {
-        var c = new Viewer
+        var viewer = new Viewer
         {
             Name = "  іван  ",
             Email = "IVAN@MAIL.COM",
@@ -131,14 +107,45 @@ public class LegacyCharacterizationTests
             DoneCount = 12,
             SinceUtc = new DateTime(2020, 1, 1)
         };
+
         // метод залежить від системного годинника,
         // тому очікування обчислюємо, а не вписуємо
         var years = DateTime.Now.Year - 2020;
         var expected = "ІВАН [VIP] [ЛОЯЛЬНИЙ] " +
             "<ivan@mail.com> стаж " + years;
 
-        var actual = c.Describe();
+        var actual = viewer.Describe();
 
         Assert.Equal(expected, actual);
     }
+
+    private static List<TicketItem> TwoLines() => new()
+    {
+        new TicketItem { Seat = "A-1", Qty = 2, Price = 150m },
+        new TicketItem { Seat = "B-2", Qty = 1, Price = 400m }
+    };
+
+    private static BookingRequest Request(
+        List<TicketItem>? items,
+        DocState state,
+        string mail,
+        ViewerKind kind,
+        int done) =>
+        new(
+            1001,
+            new Viewer
+            {
+                Id = 7,
+                Name = "Іван",
+                Email = mail,
+                Kind = kind,
+                DoneCount = done
+            },
+            items,
+            state,
+            "UAH",
+            false);
+
+    private static Viewer ViewerOf(ViewerKind kind, int done) =>
+        new() { Kind = kind, DoneCount = done };
 }
