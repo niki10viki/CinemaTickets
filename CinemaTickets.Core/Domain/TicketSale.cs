@@ -177,22 +177,7 @@ public class TicketSale
     /// Перевіряє, чи заповнено продаж достатньо для оформлення.
     /// </summary>
     /// <returns>true, якщо продаж коректний; інакше false.</returns>
-    public bool IsValid()
-    {
-        if (Id != null
-            && Id != string.Empty
-            && CustomerName != null
-            && CustomerName.Length >= MinCustomerNameLength
-            && _lines.Count > 0
-            && _lines.Count < MaxLineCount
-            && Status >= StatusNew
-            && Status <= StatusCancelled)
-        {
-            return true;
-        }
-
-        return false;
-    }
+    public bool IsValid() => HasRequiredFields() && HasAllowedLineCount() && HasKnownStatus();
 
     /// <summary>
     /// Формує текстовий звіт за рядками продажу з підсумковою сумою.
@@ -213,6 +198,15 @@ public class TicketSale
         report = report + "Разом: " + CalculateTotal(false) + "\n";
         return report;
     }
+
+    private bool HasRequiredFields() =>
+        !string.IsNullOrEmpty(Id)
+        && CustomerName != null
+        && CustomerName.Length >= MinCustomerNameLength;
+
+    private bool HasAllowedLineCount() => _lines.Count > 0 && _lines.Count < MaxLineCount;
+
+    private bool HasKnownStatus() => Status >= StatusNew && Status <= StatusCancelled;
 
     // рядок продажу зберігається типізовано: розбирати рядки всередині ядра більше не треба
     private sealed record SaleLine(string SeatCategory, int Quantity, decimal UnitPrice);
