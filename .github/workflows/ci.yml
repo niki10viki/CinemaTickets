@@ -27,7 +27,7 @@ jobs:
       - name: Перевірка форматування
         run: dotnet format --verify-no-changes --no-restore
 
-      # довжина рядка, розмір файлу й заборона #pragma — правила, яких немає в аналізаторах
+      # A-09 довжина рядка, розмір файлу, округлення, goto і #pragma — правила поза аналізаторами
       - name: Межі стандарту кодування
         run: bash build/check-limits.sh
 

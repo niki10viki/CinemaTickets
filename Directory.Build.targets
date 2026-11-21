@@ -1,5 +1,5 @@
 <Project>
-  <!-- S-14 пороги метрик коду для аналізаторів CA1502 (цикломатична складність) -->
+  <!-- S-14, A-10 поріг метрик коду для аналізатора CA1502 (цикломатична складність) -->
   <ItemGroup>
     <AdditionalFiles Include="$(MSBuildThisFileDirectory)CodeMetricsConfig.txt" />
   </ItemGroup>

@@ -1,7 +1,8 @@
 # Машинна частина стандарту кодування CinemaTickets (CODING_STANDARD.md, розділ 6).
 # Над кожним правилом — номер пункту стандарту. Рівень діагностики відповідає рівню
-# обов'язковості: ОБОВ'ЯЗКОВО — error, РЕКОМЕНДОВАНО — suggestion (рішення Р-001),
+# обов'язковості: ОБОВ'ЯЗКОВО і ЗАБОРОНЕНО — error, РЕКОМЕНДОВАНО — suggestion (рішення Р-001),
 # ДОПУСКАЄТЬСЯ — silent або правило не вмикається.
+# A-01 це кореневий файл: налаштування з тек вище за репозиторій не підхоплюються
 root = true
 
 [*]
@@ -21,7 +22,7 @@ indent_size = 4
 indent_size = 2
 
 [*.cs]
-# F-07 межа довжини рядка; її перевіряє build/check-limits.sh
+# F-07 межа довжини рядка; її перевіряє build/check-limits.sh, тут — підказка редактору
 max_line_length = 100
 
 # F-08 дужки в стилі Allman, кожна на окремому рядку
@@ -30,23 +31,15 @@ csharp_new_line_before_else = true
 csharp_new_line_before_catch = true
 csharp_new_line_before_finally = true
 csharp_indent_case_contents = true
-# F-08 відхилення від форматування, яке робить dotnet format, — помилка
+# F-01, F-02, F-05, F-06, F-08 будь-яке відхилення від форматування dotnet format — помилка
 dotnet_diagnostic.IDE0055.severity = error
 # F-09 фігурні дужки навіть для одного оператора
 csharp_prefer_braces = true:error
+dotnet_diagnostic.IDE0011.severity = error
 dotnet_diagnostic.SA1503.severity = error
-# F-13 простір імен файлового рівня
-csharp_style_namespace_declarations = file_scoped:error
-# F-14 директиви using: System першими, невживані — помилка
-dotnet_sort_system_directives_first = true
-dotnet_diagnostic.IDE0005.severity = error
-# F-17 модифікатор доступу завжди явний
-dotnet_style_require_accessibility_modifiers = for_non_interface_members:error
-# F-18 без this. перед членами класу
-dotnet_style_qualification_for_field = false:error
-dotnet_style_qualification_for_property = false:error
-dotnet_style_qualification_for_method = false:error
-dotnet_style_qualification_for_event = false:error
+# F-10 один оператор і одне оголошення поля на рядок
+dotnet_diagnostic.SA1107.severity = error
+dotnet_diagnostic.SA1132.severity = error
 # F-11 порожні рядки: рівно один між членами, не два підряд, не біля дужок
 dotnet_diagnostic.SA1516.severity = error
 dotnet_diagnostic.SA1507.severity = error
@@ -56,23 +49,47 @@ dotnet_diagnostic.SA1508.severity = error
 dotnet_diagnostic.SA1201.severity = error
 dotnet_diagnostic.SA1202.severity = error
 dotnet_diagnostic.SA1204.severity = error
+# F-13 простір імен файлового рівня
+csharp_style_namespace_declarations = file_scoped:error
+dotnet_diagnostic.IDE0161.severity = error
+# F-14 директиви using: System першими, невживані — помилка (потребує A-06)
+dotnet_sort_system_directives_first = true
+dotnet_diagnostic.IDE0005.severity = error
 # F-15 параметри — або всі в одному рядку, або кожен на окремому
 dotnet_diagnostic.SA1116.severity = error
 dotnet_diagnostic.SA1117.severity = error
-# F-16 #region заборонено
+# F-17 #region заборонено
 dotnet_diagnostic.SA1124.severity = error
+# F-18 модифікатор доступу завжди явний (члени інтерфейсу — виняток)
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:error
+dotnet_diagnostic.IDE0040.severity = error
+# F-19 без this. перед членами класу
+dotnet_style_qualification_for_field = false:error
+dotnet_style_qualification_for_property = false:error
+dotnet_style_qualification_for_method = false:error
+dotnet_style_qualification_for_event = false:error
+dotnet_diagnostic.IDE0003.severity = error
 
-# N-15 один тип на файл, ім'я файлу збігається з іменем типу
-dotnet_diagnostic.SA1402.severity = error
-dotnet_diagnostic.SA1649.severity = error
 # N-01 простір імен відповідає теці
 dotnet_style_namespace_match_folder = true
 dotnet_diagnostic.IDE0130.severity = error
+# N-04 перелічення в однині, прапорці — у множині
+dotnet_diagnostic.CA1714.severity = error
+dotnet_diagnostic.CA1717.severity = error
+# N-03, N-05 префікси I для інтерфейсів і T для параметрів узагальненого типу
+dotnet_diagnostic.CA1715.severity = error
+# N-17 один тип на файл, ім'я файлу збігається з іменем типу
+dotnet_diagnostic.SA1402.severity = error
+dotnet_diagnostic.SA1649.severity = error
 # N-19 ключові слова мови замість типів бібліотеки: int, а не Int32
 dotnet_style_predefined_type_for_locals_parameters_members = true:error
 dotnet_style_predefined_type_for_member_access = true:error
+dotnet_diagnostic.IDE0049.severity = error
 
-# N-02, N-06, N-08 типи, методи, локальні функції, властивості й події — PascalCase
+# N-02…N-13 правила іменування нижче діють і під час збірки лише з явним рівнем IDE1006
+dotnet_diagnostic.IDE1006.severity = error
+
+# N-02, N-04, N-06, N-09, N-14 типи, методи, локальні функції, властивості й події — PascalCase
 dotnet_naming_rule.members_pascal.symbols = pascal_symbols
 dotnet_naming_rule.members_pascal.style = pascal_case
 dotnet_naming_rule.members_pascal.severity = error
@@ -89,7 +106,7 @@ dotnet_naming_symbols.interface_symbols.applicable_accessibilities = *
 dotnet_naming_style.prefix_i.required_prefix = I
 dotnet_naming_style.prefix_i.capitalization = pascal_case
 
-# N-07 асинхронний метод — суфікс Async
+# N-08 асинхронний метод — суфікс Async
 dotnet_naming_rule.async_suffix.symbols = async_methods
 dotnet_naming_rule.async_suffix.style = end_async
 dotnet_naming_rule.async_suffix.severity = error
@@ -98,7 +115,7 @@ dotnet_naming_symbols.async_methods.required_modifiers = async
 dotnet_naming_style.end_async.required_suffix = Async
 dotnet_naming_style.end_async.capitalization = pascal_case
 
-# N-10 константи — PascalCase; правило з модифікатором const конкретніше за правило полів
+# N-12 константи — PascalCase; правило з модифікатором const конкретніше за правило полів
 dotnet_naming_rule.const_pascal.symbols = const_field
 dotnet_naming_rule.const_pascal.style = pascal_case
 dotnet_naming_rule.const_pascal.severity = error
@@ -106,7 +123,7 @@ dotnet_naming_symbols.const_field.applicable_kinds = field, local
 dotnet_naming_symbols.const_field.applicable_accessibilities = *
 dotnet_naming_symbols.const_field.required_modifiers = const
 
-# N-09 приватні поля, зокрема статичні, — _camelCase (без s_, рішення Р-003)
+# N-11 приватні поля, зокрема статичні, — _camelCase (без s_, рішення Р-003)
 dotnet_naming_rule.priv_underscore.symbols = priv_field
 dotnet_naming_rule.priv_underscore.style = underscore_camel
 dotnet_naming_rule.priv_underscore.severity = error
@@ -115,14 +132,14 @@ dotnet_naming_symbols.priv_field.applicable_accessibilities = private
 dotnet_naming_style.underscore_camel.capitalization = camel_case
 dotnet_naming_style.underscore_camel.required_prefix = _
 
-# N-11 параметри й локальні змінні — camelCase
+# N-13 параметри й локальні змінні — camelCase
 dotnet_naming_rule.locals_camel.symbols = local_symbols
 dotnet_naming_rule.locals_camel.style = camel_case
 dotnet_naming_rule.locals_camel.severity = error
 dotnet_naming_symbols.local_symbols.applicable_kinds = parameter, local
 dotnet_naming_style.camel_case.capitalization = camel_case
 
-# D-03 var: явний тип для вбудованих типів; var — коли тип названо праворуч (рекомендовано)
+# D-03 var: явний тип для вбудованих типів; var — коли тип названо праворуч (РЕКОМЕНДОВАНО)
 csharp_style_var_for_built_in_types = false:suggestion
 csharp_style_var_when_type_is_apparent = true:suggestion
 csharp_style_var_elsewhere = false:suggestion
@@ -132,13 +149,15 @@ dotnet_diagnostic.IDE0044.severity = error
 # D-11 публічні колекції лише для читання
 dotnet_diagnostic.CA1002.severity = error
 dotnet_diagnostic.CA2227.severity = error
-# D-20 форматування чисел і дат без явної культури — помилка: вивід залежить від машини
-dotnet_diagnostic.CA1305.severity = error
-# D-18 поточний час у бібліотеці логіки — лише через TimeProvider (BannedSymbols.txt)
+# D-19 поточний час у бібліотеці логіки — лише через TimeProvider (BannedSymbols.txt, A-10)
 dotnet_diagnostic.RS0030.severity = error
+# D-21 форматування чисел і дат без явної культури — помилка: вивід залежить від машини
+dotnet_diagnostic.CA1305.severity = error
 
 # S-02 аргументи публічних методів перевіряються на null
 dotnet_diagnostic.CA1062.severity = error
+# S-03 винятки про аргументи з правильним ім'ям параметра
+dotnet_diagnostic.CA2208.severity = error
 # S-09 без порівняння з true і false
 dotnet_diagnostic.IDE0100.severity = error
 # S-13 широкий catch (Exception) — лише у верхньому обробнику Program.cs
@@ -151,21 +170,44 @@ dotnet_diagnostic.CS1591.severity = error
 dotnet_diagnostic.SA1600.severity = error
 dotnet_diagnostic.SA1601.severity = error
 dotnet_diagnostic.SA1602.severity = error
+# C-09 опис кожного параметра і значення, що повертається
+dotnet_diagnostic.SA1611.severity = error
+dotnet_diagnostic.SA1615.severity = error
 
-# Придушені правила StyleCop — кожне з обґрунтуванням (A-05)
+# Свідомо допущені варіанти (ДОПУСКАЄТЬСЯ, розділ 6.3): обидва записи прийнятні, рівень silent,
+# тому ні збірка, ні dotnet format їх не чіпають
+# F-20 член-вираз для короткого методу чи властивості або звичайне тіло
+csharp_style_expression_bodied_methods = when_on_single_line:silent
+csharp_style_expression_bodied_properties = true:silent
+# F-21 кома після останнього елемента ініціалізатора — див. SA1413 нижче
+# D-22 new() з типом цілі або повне ім'я типу праворуч
+csharp_style_implicit_object_creation_when_type_is_apparent = true:silent
+# D-23 "" або string.Empty — правило не вмикається
+# D-24 вираз колекції [] або явне створення колекції
+dotnet_style_prefer_collection_expression = when_types_loosely_match:silent
+# D-25 оголошення using або блок using
+csharp_prefer_simple_using_statement = true:silent
+# S-15 x is null або x == null — правило не вмикається
+# S-16 зіставлення зі зразком або as з перевіркою на null
+csharp_style_pattern_matching_over_as_with_null_check = true:silent
+# S-17 умовний вираз або if для присвоєння й повернення значення
+dotnet_style_prefer_conditional_expression_over_assignment = true:silent
+dotnet_style_prefer_conditional_expression_over_return = true:silent
+
+# A-07, C-06 придушені правила StyleCop — кожне з обґрунтуванням
 # SA1633: заголовок із ліцензією у файлах навчального проєкту не потрібен
 dotnet_diagnostic.SA1633.severity = none
-# SA1200: using стоять поза namespace, як вимагає файловий namespace і шаблони .NET
+# SA1200: using стоять поза namespace за правилом F-14, як у шаблонах .NET
 dotnet_diagnostic.SA1200.severity = none
-# SA1101: префікс this. суперечить правилу F-18
+# SA1101: префікс this. суперечить правилу F-19
 dotnet_diagnostic.SA1101.severity = none
-# SA1309: приватні поля починаються з _ за правилом N-09
+# SA1309: приватні поля починаються з _ за правилом N-11
 dotnet_diagnostic.SA1309.severity = none
 # SA1623, SA1642: документацію пишемо українською, а правила вимагають англійських
 # шаблонів «Gets or sets…» і «Initializes a new instance…» (правило C-10)
 dotnet_diagnostic.SA1623.severity = none
 dotnet_diagnostic.SA1642.severity = none
-# SA1413: кома після останнього елемента ініціалізатора — на розсуд автора (ДОПУСКАЄТЬСЯ)
+# SA1413: кома після останнього елемента ініціалізатора — на розсуд автора (F-21, ДОПУСКАЄТЬСЯ)
 dotnet_diagnostic.SA1413.severity = none
 
 # S-13 верхній обробник застосунку — єдине місце, де дозволено catch (Exception):
@@ -180,6 +222,11 @@ dotnet_diagnostic.CA1031.severity = none
 dotnet_analyzer_diagnostic.severity = none
 dotnet_diagnostic.CS1591.severity = none
 dotnet_diagnostic.IDE0005.severity = none
+dotnet_diagnostic.IDE0011.severity = none
+dotnet_diagnostic.IDE0040.severity = none
+dotnet_diagnostic.IDE0049.severity = none
+dotnet_diagnostic.IDE0161.severity = none
+dotnet_diagnostic.IDE1006.severity = none
 dotnet_diagnostic.CA1062.severity = none
 dotnet_diagnostic.CA1051.severity = none
 dotnet_diagnostic.CA1304.severity = none
@@ -187,9 +234,10 @@ dotnet_diagnostic.CA1305.severity = none
 dotnet_diagnostic.CA1311.severity = none
 dotnet_diagnostic.CA1822.severity = none
 dotnet_diagnostic.CA1847.severity = none
+dotnet_diagnostic.CA2208.severity = none
 
-# N-14 тести називаються за схемою Метод_Сценарій_Результат, тому підкреслення в іменах
-# свідомі; документацією тесту є саме ця назва, XML-коментарі для тестів не вимагаються
+# N-16 тести називаються за схемою Метод_Ситуація_ОчікуванийРезультат, тому підкреслення
+# в іменах свідомі; документацією тесту є саме ця назва, XML-коментарі для тестів не вимагаються
 [{CinemaTickets.Tests,CinemaTickets.Legacy.Tests}/*.cs]
 dotnet_diagnostic.CA1707.severity = none
 dotnet_diagnostic.CS1591.severity = none

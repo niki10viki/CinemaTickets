@@ -2,6 +2,8 @@
 # Перевірки стандарту кодування, яких немає в аналізаторах Roslyn (CODING_STANDARD.md, розділ 6):
 #   F-07 рядок коду не довший за 100 символів;
 #   S-14 файл коду не довший за 500 рядків;
+#   D-15 гроші округлюють із явним MidpointRounding;
+#   S-07 goto заборонено;
 #   A-07 придушення діагностики директивою #pragma warning disable заборонено.
 # Запуск з кореня репозиторію: bash build/check-limits.sh (перед комітом і в конвеєрі CI).
 set -u
@@ -11,6 +13,8 @@ max_line_length=100
 max_file_lines=500
 status=0
 checked=0
+# успадкований модуль поза сферою дії стандарту (розділ 1.1, борг TD-05)
+in_scope=(-- '*.cs' ':!CinemaTickets.Legacy/*')
 
 while IFS= read -r file; do
     checked=$((checked + 1))
@@ -28,6 +32,17 @@ while IFS= read -r file; do
         status=1
     fi
 done < <(git ls-files '*.cs')
+
+# Round(значення, 2) без третього аргументу округлює «до парного»: 0,125 стає 0,12
+if git grep -nE "Round\(" "${in_scope[@]}" | grep -v "MidpointRounding"; then
+    echo "D-15 округлення без MidpointRounding.AwayFromZero"
+    status=1
+fi
+
+if git grep -nwE "goto" "${in_scope[@]}"; then
+    echo "S-07 goto заборонено: використовуйте цикл, break або виділений метод"
+    status=1
+fi
 
 if git grep -n "#pragma warning disable" -- '*.cs'; then
     echo "A-07 придушення директивою #pragma заборонено: використовуйте .editorconfig або SuppressMessage"
