@@ -73,7 +73,7 @@ public sealed partial class TicketOrderService
         ArgumentNullException.ThrowIfNull(line);
         using IDisposable? scope = OrderScope(_log, orderId);
         LogAddingSeat(line.Row, line.Seat, line.Price);
-        TicketOrder order = Find(orderId);
+        TicketOrder order = Require(orderId);
         if (order.Status != TicketStatus.New)
         {
             throw new DomainRuleException(
@@ -105,7 +105,7 @@ public sealed partial class TicketOrderService
     {
         using IDisposable? scope = OrderScope(_log, orderId);
         LogPaymentStarted(amount);
-        TicketOrder order = Find(orderId);
+        TicketOrder order = Require(orderId);
         if (order.Status != TicketStatus.New)
         {
             throw new DomainRuleException(
@@ -150,7 +150,7 @@ public sealed partial class TicketOrderService
     /// <param name="orderId">Номер замовлення.</param>
     /// <returns>Знайдене замовлення.</returns>
     /// <exception cref="DomainRuleException">Замовлення не знайдено.</exception>
-    public TicketOrder Load(int orderId) => Find(orderId);
+    public TicketOrder Load(int orderId) => Require(orderId);
 
     /// <summary>
     /// Скасовує нове замовлення.
@@ -163,7 +163,7 @@ public sealed partial class TicketOrderService
     public void Cancel(int orderId, string reason)
     {
         using IDisposable? scope = OrderScope(_log, orderId);
-        TicketOrder order = Find(orderId);
+        TicketOrder order = Require(orderId);
         try
         {
             order.Cancel();
@@ -245,8 +245,9 @@ public sealed partial class TicketOrderService
     private static string Text(FormattableString message) =>
         message.ToString(CultureInfo.CurrentCulture);
 
-    private TicketOrder Find(int orderId) =>
-        _repository.GetById(orderId)
+    // замовлення, якого немає, — порушення правила, а не null (D-10)
+    private TicketOrder Require(int orderId) =>
+        _repository.FindById(orderId)
         ?? throw new DomainRuleException("order.exists", Text($"Замовлення {orderId} не знайдено"));
 
     // записи журналу оголошено делегатами LoggerMessage: шаблон розбирається один раз,

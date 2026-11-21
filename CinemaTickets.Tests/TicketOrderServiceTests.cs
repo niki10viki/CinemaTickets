@@ -31,7 +31,7 @@ public class TicketOrderServiceTests
 
         service.Place(order);
 
-        Assert.Same(order, repository.GetById(1));
+        Assert.Same(order, repository.FindById(1));
         Assert.Equal(1, repository.AddCalls);
         Assert.Equal(100, Assert.Single(notifier.NotifiedViewers));
     }

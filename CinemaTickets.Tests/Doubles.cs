@@ -16,7 +16,7 @@ internal sealed class FakeTicketOrderRepository : ITicketOrderRepository
         AddCalls++;
     }
 
-    public TicketOrder? GetById(int id) =>
+    public TicketOrder? FindById(int id) =>
         _items.TryGetValue(id, out TicketOrder? found)
             ? found
             : null;
