@@ -58,25 +58,27 @@ internal static class TicketLineParser
         string? price)
     {
         CultureInfo culture = CultureInfo.CurrentCulture;
-        if (!int.TryParse(row, NumberStyles.Integer, culture, out int r) || r is < 1 or > MaxRow)
+        if (!int.TryParse(row, NumberStyles.Integer, culture, out int parsedRow)
+            || parsedRow is < 1 or > MaxRow)
         {
             return Result<TicketLine>.Fail(Text($"Ряд — ціле число від 1 до {MaxRow}"));
         }
 
-        if (!int.TryParse(seat, NumberStyles.Integer, culture, out int s)
-            || s is < 1 or > MaxSeat)
+        if (!int.TryParse(seat, NumberStyles.Integer, culture, out int parsedSeat)
+            || parsedSeat is < 1 or > MaxSeat)
         {
             return Result<TicketLine>.Fail(Text($"Місце — ціле число від 1 до {MaxSeat}"));
         }
 
-        if (!decimal.TryParse(price, NumberStyles.Number, culture, out decimal p)
-            || p is < 0m or > MaxPrice)
+        if (!decimal.TryParse(price, NumberStyles.Number, culture, out decimal parsedPrice)
+            || parsedPrice is < 0m or > MaxPrice)
         {
             return Result<TicketLine>.Fail(
                 Text($"Ціна — число від 0 до {MaxPrice:N0}, дробова частина через кому"));
         }
 
-        return Result<TicketLine>.Ok(new TicketLine(screeningId, r, s, p));
+        return Result<TicketLine>.Ok(
+            new TicketLine(screeningId, parsedRow, parsedSeat, parsedPrice));
     }
 
     /// <summary>
@@ -92,8 +94,8 @@ internal static class TicketLineParser
         {
             // «не число» — звичайна ситуація, тому її перевіряє умова, а не виняток
             bool isNumber = int.TryParse(
-                row, NumberStyles.Integer, CultureInfo.CurrentCulture, out int q);
-            if (isNumber && q > 0)
+                row, NumberStyles.Integer, CultureInfo.CurrentCulture, out int quantity);
+            if (isNumber && quantity > 0)
             {
                 valid++;
             }
