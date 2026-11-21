@@ -81,9 +81,7 @@ public sealed partial class TicketOrderService
                 Text($"Замовлення {orderId} у стані {order.Status}: квитки лише до нового"));
         }
 
-        bool seatTaken = order.Lines.Any(
-            l => l.ScreeningId == line.ScreeningId && l.Row == line.Row && l.Seat == line.Seat);
-        if (seatTaken)
+        if (order.HasSeat(line))
         {
             LogSeatRejected(line.Row, line.Seat);
             throw new DomainRuleException(
